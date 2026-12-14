@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Food Delivery System</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  color: #333;
+}
+h2 {
+  color: #e63946;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+button {
+  background-color: #e63946;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  margin-bottom: 30px;
+}
+button:hover {
+  background-color: #d62828;
+  transform: scale(1.03);
+}
+#restaurantList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  border-top: 4px solid #e63946;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card h3 {
+  margin: 0 0 10px 0;
+  color: #1d3557;
+}
+.card p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #555;
+}
+.error {
+  color: #d62828;
+  font-weight: bold;
+  grid-column: 1 / -1;
+}
+</style>
+</head>
+<body>
+
+<h2>Online Food Delivery System</h2>
+<button onclick="loadRestaurants()">Load Restaurants</button>
+<div id="restaurantList"></div>
+
+<script>
+async function loadRestaurants() {
+  const container = document.getElementById("restaurantList");
+  try {
+    const response = await fetch("restaurants.json");
+    if (!response.ok) {
+      throw new Error("Failed to fetch restaurant data");
+    }
+    const restaurants = await response.json();
+    container.innerHTML = "";
+    restaurants.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${r.name}</h3>
+        <p><strong>Category:</strong> ${r.category}</p>
+        <p><strong>Location:</strong> ${r.location}</p>
+      `;
+      container.appendChild(div);
+    });
+  } catch (error) {
+    container.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+  }
+}
+</script>
+
+</body>
+</html>
